@@ -60,34 +60,34 @@ const ProductScreen = () => {
   const [uid, setUid] = useState<string>();
   const db = getFirestore();
 
-  useEffect(() => {
-    const getAuth = async () => {
-      const uidUser = await ensureAnonymousSignIn();
-      setUid(uidUser);
-    };
-    getAuth();
-  });
+  // useEffect(() => {
+  //   const getAuth = async () => {
+  //     const uidUser = await ensureAnonymousSignIn();
+  //     setUid(uidUser);
+  //   };
+  //   getAuth();
+  // });
 
-  useEffect(() => {
-    if (!uid) {
-      return;
-    }
-    const unsubscribe = onSnapshot(
-      collection(db, uid, 'products'),
-      querySnapshot => {
-        const item: Product[] = querySnapshot.docs.map(doc => ({
-          id: doc.id,
-          name: doc.data().name,
-          category: doc.data().category,
-          price: doc.data().price,
-          image: doc.data().image,
-          stock: doc.data().stock,
-        }));
-        setProducts(item);
-      },
-    );
-    return () => unsubscribe();
-  });
+  // useEffect(() => {
+  //   if (!uid) {
+  //     return;
+  //   }
+  //   const unsubscribe = onSnapshot(
+  //     collection(db, uid, 'products'),
+  //     querySnapshot => {
+  //       const item: Product[] = querySnapshot.docs.map(doc => ({
+  //         id: doc.id,
+  //         name: doc.data().name,
+  //         category: doc.data().category,
+  //         price: doc.data().price,
+  //         image: doc.data().image,
+  //         stock: doc.data().stock,
+  //       }));
+  //       setProducts(item);
+  //     },
+  //   );
+  //   return () => unsubscribe();
+  // });
 
   //   const
   const handleSubmitProduct = async () => {
