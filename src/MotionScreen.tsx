@@ -38,19 +38,19 @@ export const MotionScreen = () => {
 
     return () => {
       subscription.remove();
-      MotionModule.stopListening();
+      MotionModule.stopTracking();
     };
   });
 
   const handleStart = () => {
     if (isStart) return;
-    MotionModule.stopListening();
+    MotionModule.startTracking();
     setStart(true);
   };
 
   const handleStop = () => {
     if (!isStart) return;
-    MotionModule.stopListening();
+    MotionModule.stopTracking();
     setStart(false);
   };
 
